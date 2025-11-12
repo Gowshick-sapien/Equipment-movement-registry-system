@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Movement Register Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        .card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4 fw-bold text-uppercase">Equipment Movement Register System</h2>
+
+        <!-- Dashboard Navigation -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('add_equipment') }}" style="text-decoration:none;">
+                    <div class="card border-primary text-center p-3">
+                        <h5 class="text-primary mb-1">Add Equipment</h5>
+                        <p class="text-muted small mb-0">Register a new item</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('view_people') }}" style="text-decoration:none;">
+                    <div class="card border-success text-center p-3">
+                        <h5 class="text-success mb-1">View People</h5>
+                        <p class="text-muted small mb-0">Manage members & roles</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('movement_log') }}" style="text-decoration:none;">
+                    <div class="card border-warning text-center p-3">
+                        <h5 class="text-warning mb-1">Movement Log</h5>
+                        <p class="text-muted small mb-0">Register new movements</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('view_movements') }}" style="text-decoration:none;">
+                    <div class="card border-info text-center p-3">
+                        <h5 class="text-info mb-1">View Movements</h5>
+                        <p class="text-muted small mb-0">See all movement history</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('disposal_log') }}" style="text-decoration:none;">
+                    <div class="card border-danger text-center p-3">
+                        <h5 class="text-danger mb-1">Disposal Log</h5>
+                        <p class="text-muted small mb-0">Register disposed items</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('view_disposals') }}" style="text-decoration:none;">
+                    <div class="card border-dark text-center p-3">
+                        <h5 class="text-dark mb-1">View Disposals</h5>
+                        <p class="text-muted small mb-0">Track disposed equipment</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('view_departments') }}" style="text-decoration:none;">
+                    <div class="card border-secondary text-center p-3">
+                        <h5 class="text-secondary mb-1">View Departments</h5>
+                        <p class="text-muted small mb-0">Manage department info</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <a href="{{ url_for('add_department') }}" style="text-decoration:none;">
+                    <div class="card border-primary text-center p-3">
+                        <h5 class="text-primary mb-1">Add Department</h5>
+                        <p class="text-muted small mb-0">Create a new department</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Equipment Table -->
+        <h4 class="mt-4 mb-3 fw-semibold">All Equipment</h4>
+        {% if equipments %}
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Purchase Date</th>
+                    <th>Purchased From</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th>Department ID</th>
+                    <th>Project ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in equipments %}
+                <tr>
+                    <td class="text-center">{{ e.equipment_id }}</td>
+                    <td>{{ e.name }}</td>
+                    <td>{{ e.category }}</td>
+                    <td>{{ e.purchase_date }}</td>
+                    <td>{{ e.purchased_from }}</td>
+                    <td>{{ e.purchase_cost }}</td>
+                    <td>{{ e.status }}</td>
+                    <td>{{ e.department_id }}</td>
+                    <td>{{ e.project_id }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-info text-center">
+            No equipment records found. <a href="{{ url_for('add_equipment') }}">Add one now</a>.
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

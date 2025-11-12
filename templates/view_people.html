@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All People</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script>
+        function confirmDelete(name, url) {
+            if (confirm("Are you sure you want to remove " + name + " from the system?")) {
+                window.location.href = url;
+            }
+        }
+    </script>
+</head>
+<body class="bg-light p-4">
+
+<div class="container">
+    <h2 class="mb-4">People Directory</h2>
+
+    <div class="text-end mb-3">
+        <a href="{{ url_for('add_person') }}" class="btn btn-primary">+ Add Person</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">🏠 Dashboard</a>
+    </div>
+
+    {% if people %}
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in people %}
+            <tr>
+                <td class="text-center">{{ p.person_id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.role }}</td>
+                <td>{{ p.department_id }}</td>
+                <td class="text-center">
+                    <button class="btn btn-danger btn-sm"
+                            onclick="confirmDelete('{{ p.name }}', '{{ url_for('delete_person', person_id=p.person_id) }}')">
+                        ❌ Remove
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info text-center">
+        No people added yet. <a href="{{ url_for('add_person') }}">Add one</a>.
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

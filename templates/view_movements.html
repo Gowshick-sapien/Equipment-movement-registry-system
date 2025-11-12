@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement Logs</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+<div class="container">
+    <h2 class="mb-4">Equipment Movement Logs</h2>
+
+    <div class="text-end mb-3">
+        <a href="{{ url_for('movement_log') }}" class="btn btn-primary">+ New Movement</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">🏠 Dashboard</a>
+    </div>
+
+    {% if movements %}
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>ID</th>
+                <th>Equipment ID</th>
+                <th>Person ID</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+                <th>Date Out</th>
+                <th>Expected Return</th>
+                <th>Date Returned</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in movements %}
+            <tr>
+                <td class="text-center">{{ m.movement_id }}</td>
+                <td>{{ m.equipment_id }}</td>
+                <td>{{ m.person_id }}</td>
+                <td>{{ m.from_location }}</td>
+                <td>{{ m.to_location }}</td>
+                <td>{{ m.reason }}</td>
+                <td>{{ m.date_out }}</td>
+                <td>{{ m.expected_return }}</td>
+                <td>{{ m.date_returned or "-" }}</td>
+                <td>{{ m.remarks }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info text-center">
+        No movement records yet. <a href="{{ url_for('movement_log') }}">Add one</a>.
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
